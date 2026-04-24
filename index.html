@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>APP ITACHI ULTIMATE - VanTien Cheat IOS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@400;600;700&display=swap');
+
+        :root {
+            --red-bright: #ff0000;
+            --red-deep: #8b0000;
+            --red-glow: rgba(255, 0, 0, 0.6);
+            --bg-dark: #000000;
+            --bg-panel: #0d0d0d;
+            --text-main: #ffffff;
+            --text-sub: #888888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg-dark); height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; color: var(--text-main); }
+
+        /* Khung Menu với viền đỏ chạy */
+        .menu-wrapper { 
+            position: relative; padding: 2px; border-radius: 25px; 
+            background: linear-gradient(180deg, var(--red-deep), #000);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+        }
+
+        .menu-container { 
+            width: 375px; height: 780px; background: var(--bg-dark); 
+            border-radius: 23px; display: flex; flex-direction: column; 
+            overflow: hidden; border: 1px solid #1a1a1a;
+        }
+
+        /* Header chuyên nghiệp */
+        .header { 
+            padding: 20px; text-align: center; border-bottom: 2px solid var(--red-deep);
+            background: radial-gradient(circle at top, #300, transparent);
+        }
+        .avatar { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--red-bright); box-shadow: 0 0 20px var(--red-glow); object-fit: cover; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 10px var(--red-glow); } 50% { box-shadow: 0 0 25px var(--red-bright); } 100% { box-shadow: 0 0 10px var(--red-glow); } }
+        .header h2 { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: #fff; margin-top: 10px; text-shadow: 0 0 10px var(--red-bright); }
+        .header p { font-size: 0.6rem; color: var(--red-bright); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+
+        /* Tabs Nav */
+        .tabs-nav { display: flex; background: #050505; border-bottom: 1px solid #222; }
+        .tab-item { flex: 1; padding: 15px 0; text-align: center; cursor: pointer; font-size: 0.6rem; color: #444; font-weight: 700; transition: 0.3s; }
+        .tab-item.active { color: var(--red-bright); background: rgba(255, 0, 0, 0.05); border-bottom: 2px solid var(--red-bright); text-shadow: 0 0 8px var(--red-bright); }
+
+        /* Content Area */
+        .content-area { flex-grow: 1; overflow-y: auto; padding: 15px; scrollbar-width: none; }
+        .content-area::-webkit-scrollbar { display: none; }
+        .tab-content { display: none; animation: slideIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* Section Label */
+        .section-label { font-family: 'Orbitron'; color: var(--red-bright); font-size: 0.8rem; margin: 15px 0 10px; display: flex; align-items: center; gap: 8px; }
+
+        /* Aim Target Grid */
+        .grid-aim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .aim-node { background: var(--bg-panel); border: 1px solid #222; border-radius: 12px; padding: 15px 5px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .aim-node.selected { border-color: var(--red-bright); background: rgba(255, 0, 0, 0.1); box-shadow: 0 0 15px var(--red-glow); }
+        .node-icon { font-size: 1.2rem; color: #333; margin-bottom: 5px; display: block; }
+        .aim-node.selected .node-icon { color: var(--red-bright); }
+        .aim-node span { font-size: 0.6rem; font-weight: 700; color: var(--text-sub); }
+        .aim-node.selected span { color: #fff; }
+
+        /* HIỆU ỨNG LED CHẠY CHO SWITCH CARD */
+        .func-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .switch-card { 
+            background: var(--bg-panel); padding: 12px; border-radius: 12px; 
+            border: 1px solid #1a1a1a; display: flex; align-items: center; 
+            justify-content: space-between; cursor: pointer; transition: 0.3s;
+            position: relative; overflow: hidden; /* Cần để ẩn phần led thừa */
+        }
+        
+        /* Lớp giả tạo LED chạy trắng đỏ */
+        .switch-card.active::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, #fff, var(--red-bright), transparent 30%);
+            animation: rotateLed 3s linear infinite;
+            z-index: 1;
+        }
+        /* Lớp phủ bên trên để giữ màu nền đen */
+        .switch-card.active::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: var(--bg-panel);
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        @keyframes rotateLed {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .switch-info, .toggle-btn { position: relative; z-index: 3; } /* Đưa nội dung lên trên LED */
+
+        .switch-info i { color: #444; font-size: 0.9rem; }
+        .switch-card.active i { color: var(--red-bright); text-shadow: 0 0 5px var(--red-glow); }
+        .switch-text p { font-size: 0.65rem; font-weight: 700; color: var(--text-main); }
+        .switch-text small { font-size: 0.5rem; color: var(--text-sub); display: block; }
+
+        .toggle-btn { width: 28px; height: 14px; background: #222; border-radius: 10px; position: relative; border: 1px solid #333; }
+        .toggle-btn::after { content: ''; position: absolute; top: 1px; left: 1px; width: 10px; height: 10px; background: #444; border-radius: 50%; transition: 0.3s; }
+        .switch-card.active .toggle-btn { background: var(--red-bright); }
+        .switch-card.active .toggle-btn::after { left: 15px; background: #fff; }
+
+        /* Slider */
+        .slider-box { background: var(--bg-panel); padding: 15px; border-radius: 15px; border: 1px solid #1a1a1a; margin-bottom: 20px; }
+        .slider-top { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.7rem; font-weight: 700; }
+        .range-input { -webkit-appearance: none; width: 100%; height: 4px; background: #222; border-radius: 5px; outline: none; }
+        .range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--red-bright); border-radius: 50%; box-shadow: 0 0 10px var(--red-bright); cursor: pointer; }
+
+        /* Button & Toast Đẹp hơn */
+        .btn-action { width: 100%; padding: 15px; background: linear-gradient(90deg, var(--red-deep), var(--red-bright)); border: none; color: #fff; border-radius: 10px; font-weight: 900; font-family: 'Orbitron'; cursor: pointer; margin-top: 10px; text-transform: uppercase; font-size: 0.8rem; box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3); }
+
+        /* TOAST ANIMATION & LED */
+        #toast { 
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%); 
+            background: #000; color: #fff; padding: 12px 30px; border-radius: 50px; 
+            font-size: 0.75rem; font-weight: 900; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+            z-index: 999; border: 1px solid transparent; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #toast.show { top: 40px; box-shadow: 0 0 30px var(--red-glow); }
+        
+        /* LED chạy cho toast */
+        #toast::before {
+            content: ''; position: absolute; inset: 0;
+            padding: 2px; border-radius: 50px;
+            background: conic-gradient(from 0deg, transparent, var(--red-bright), #fff, var(--red-bright), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            animation: rotateLed 2s linear infinite;
+        }
+
+        /* Info Style */
+        .info-card { background: var(--bg-panel); border: 1px solid var(--red-deep); border-radius: 15px; padding: 20px; margin-bottom: 15px; position: relative; overflow: hidden; }
+        .info-card::before { content: 'ITACHI'; position: absolute; top: -10px; right: -10px; font-size: 3rem; font-weight: 900; color: rgba(255,0,0,0.03); font-family: 'Orbitron'; }
+        .info-card h3 { color: var(--red-bright); font-family: 'Orbitron'; margin-bottom: 10px; font-size: 1rem; }
+        .info-card p { font-size: 0.7rem; color: #aaa; line-height: 1.6; text-align: justify; }
+    </style>
+</head>
+<body>
+
+<div id="toast">SYSTEM INITIALIZED</div>
+
+<div class="menu-wrapper">
+    <div class="menu-container">
+        <div class="header">
+            <img src="https://i.pinimg.com/736x/89/34/cc/8934cc6b5d92e597df94528ff961f687.jpg" class="avatar">
+            <h2>ITACHI ULTIMATE</h2>
+            <p>VanTien Cheat IOS</p>
+        </div>
+
+        <nav class="tabs-nav">
+            <div class="tab-item active" onclick="setTab(0)">AIMBOT</div>
+            <div class="tab-item" onclick="setTab(1)">MODE VIP</div>
+            <div class="tab-item" onclick="setTab(2)">BOOST</div>
+            <div class="tab-item" onclick="setTab(3)">INFO</div>
+        </nav>
+
+        <div class="content-area">
+            <div class="tab-content active" id="c0">
+                <div class="section-label"><i class="fas fa-crosshairs"></i> AIM TARGET</div>
+                <div class="grid-aim">
+                    <div class="aim-node selected" onclick="selAim(this, 'HEAD')"><i class="fas fa-bullseye node-icon"></i><span>HEAD</span></div>
+                    <div class="aim-node" onclick="selAim(this, 'NECK')"><i class="fas fa-user-ninja node-icon"></i><span>NECK</span></div>
+                    <div class="aim-node" onclick="selAim(this, 'CHEST')"><i class="fas fa-shield-alt node-icon"></i><span>CHEST</span></div>
+                </div>
+
+                <div class="slider-box">
+                    <div class="slider-top"><span>AIM INTENSITY</span><span style="color:var(--red-bright)" id="range-val">85%</span></div>
+                    <input type="range" class="range-input" min="0" max="100" value="85" oninput="document.getElementById('range-val').innerText=this.value+'%'">
+                </div>
+
+                <div class="section-label"><i class="fas fa-microchip"></i> AIM ASSIST (12)</div>
+                <div class="func-grid">
+                    <div class="switch-card" onclick="tg(this, 'AIM LOCK')"><div class="switch-info"><i class="fas fa-lock"></i><div class="switch-text"><p>AIM LOCK</p><small>Khóa tâm</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'AUTO FIRE')"><div class="switch-info"><i class="fas fa-fire"></i><div class="switch-text"><p>AUTO FIRE</p><small>Tự động bắn</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'AIM SCOPE')"><div class="switch-info"><i class="fas fa-search"></i><div class="switch-text"><p>AIM SCOPE</p><small>Khi ngắm</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'SMOOTH')"><div class="switch-info"><i class="fas fa-wave-square"></i><div class="switch-text"><p>SMOOTH</p><small>Độ mượt</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'FOV BOX')"><div class="switch-info"><i class="fas fa-vector-square"></i><div class="switch-text"><p>FOV BOX</p><small>Vòng quét</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'VIS CHECK')"><div class="switch-info"><i class="fas fa-eye"></i><div class="switch-text"><p>VIS CHECK</p><small>Check vật cản</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'NO RECOIL')"><div class="switch-info"><i class="fas fa-backspace"></i><div class="switch-text"><p>NO RECOIL</p><small>Chống giật</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'AIM DRAG')"><div class="switch-info"><i class="fas fa-mouse-pointer"></i><div class="switch-text"><p>AIM DRAG</p><small>Kéo tâm</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'PREDICTION')"><div class="switch-info"><i class="fas fa-magic"></i><div class="switch-text"><p>PREDICTION</p><small>Dự đoán hướng</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'IGNORE KNOCK')"><div class="switch-info"><i class="fas fa-skull"></i><div class="switch-text"><p>IGNORE KNOCK</p><small>Bỏ qua địch gục</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'QUICK SCOPE')"><div class="switch-info"><i class="fas fa-bolt"></i><div class="switch-text"><p>QUICK SCOPE</p><small>Ngắm nhanh</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'STICKY AIM')"><div class="switch-info"><i class="fas fa-magnet"></i><div class="switch-text"><p>STICKY AIM</p><small>Dính tâm</small></div></div><div class="toggle-btn"></div></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="c1">
+                <div class="section-label"><i class="fas fa-crown"></i> ITACHI JUTSU (10)</div>
+                <div class="func-grid">
+                    <div class="switch-card" onclick="tg(this, 'AMATERASU')"><div class="switch-info"><i class="fas fa-fire-alt"></i><div class="switch-text"><p>AMATERASU</p><small>Đạn lửa đen</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'SUSANOO')"><div class="switch-info"><i class="fas fa-shield-alt"></i><div class="switch-text"><p>SUSANOO</p><small>Bất tử giáp</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'MAGIC BULLET')"><div class="switch-info"><i class="fas fa-wand-magic-sparkles"></i><div class="switch-text"><p>MAGIC BULLET</p><small>Đạn ảo thuật</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'HIT SCAN')"><div class="switch-info"><i class="fas fa-crosshairs"></i><div class="switch-text"><p>HIT SCAN</p><small>Tỉ lệ trúng 100%</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'WALL SHOT')"><div class="switch-info"><i class="fas fa-border-all"></i><div class="switch-text"><p>WALL SHOT</p><small>Bắn xuyên vật</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'FAST RELOAD')"><div class="switch-info"><i class="fas fa-bolt"></i><div class="switch-text"><p>FAST RELOAD</p><small>Thay đạn 0s</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'ANTIBAN')"><div class="switch-info"><i class="fas fa-user-secret"></i><div class="switch-text"><p>ANTIBAN VIP</p><small>Chống khóa acc</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'DAMAGE BUFF')"><div class="switch-info"><i class="fas fa-plus-circle"></i><div class="switch-text"><p>DAMAGE BUFF</p><small>Tăng sát thương</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'TSUKUYOMI')"><div class="switch-info"><i class="fas fa-eye"></i><div class="switch-text"><p>TSUKUYOMI</p><small>Làm chậm địch</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'GHOST WALK')"><div class="switch-info"><i class="fas fa-ghost"></i><div class="switch-text"><p>GHOST WALK</p><small>Đi xuyên tường</small></div></div><div class="toggle-btn"></div></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="c2">
+                <div class="section-label"><i class="fas fa-rocket"></i> SYSTEM ACCELERATOR (8)</div>
+                <div class="func-grid">
+                    <div class="switch-card" onclick="tg(this, '120 FPS')"><div class="switch-info"><i class="fas fa-tachometer-alt"></i><div class="switch-text"><p>FPS UNLOCK</p><small>Mở khóa 120 FPS</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'GPU TURBO')"><div class="switch-info"><i class="fas fa-microchip"></i><div class="switch-text"><p>GPU TURBO</p><small>Tối ưu đồ họa</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'PING FIX')"><div class="switch-info"><i class="fas fa-wifi"></i><div class="switch-text"><p>PING FIX</p><small>Ổn định mạng</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'RAM CLEAN')"><div class="switch-info"><i class="fas fa-memory"></i><div class="switch-text"><p>RAM CLEAN</p><small>Giải phóng bộ nhớ</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'CPU COOL')"><div class="switch-info"><i class="fas fa-snowflake"></i><div class="switch-text"><p>CPU COOL</p><small>Làm mát thiết bị</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'BATTERY')"><div class="switch-info"><i class="fas fa-battery-full"></i><div class="switch-text"><p>BATTERY</p><small>Tiết kiệm pin</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'TOUCH FIX')"><div class="switch-info"><i class="fas fa-fingerprint"></i><div class="switch-text"><p>TOUCH FIX</p><small>Nhạy cảm ứng</small></div></div><div class="toggle-btn"></div></div>
+                    <div class="switch-card" onclick="tg(this, 'BYPASS DATA')"><div class="switch-info"><i class="fas fa-database"></i><div class="switch-text"><p>BYPASS DATA</p><small>Xóa log rác</small></div></div><div class="toggle-btn"></div></div>
+                </div>
+                <button class="btn-action" onclick="toast('ALL SYSTEMS BOOSTED! 🔥')">OPTIMIZE NOW</button>
+            </div>
+
+            <div class="tab-content" id="c3">
+                <div class="info-card">
+                    <h3>GIỚI THIỆU HỆ THỐNG</h3>
+                    <p>
+                        <b>ITACHI ULTIMATE</b> là phiên bản can thiệp sâu nhất vào hệ thống iOS/Android hiện nay. Được phát triển bởi <b>VanTien</b>, ứng dụng sử dụng công nghệ nhãn thuật để tối ưu hóa khả năng ghim tâm và xử lý phần cứng cực hạn. <br><br>
+                        Với giao diện u tối phối cùng sắc đỏ đặc trưng, chúng tôi mang đến một trải nghiệm đẳng cấp cho người dùng Pro. Mọi chức năng đều được bảo mật qua lớp Antiban Supreme 2026.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>THÔNG TIN PHIÊN BẢN</h3>
+                    <div style="font-size:0.65rem; color:#fff;">
+                        <div style="display:flex; justify-content:space-between; padding:5px 0;"><span>Version:</span><span style="color:var(--red-bright)">V12.5 ELITE</span></div>
+                        <div style="display:flex; justify-content:space-between; padding:5px 0;"><span>Security:</span><span style="color:#0f0">Level 10 (Max)</span></div>
+                        <div style="display:flex; justify-content:space-between; padding:5px 0;"><span>Support:</span><span>iOS 12 - 18+</span></div>
+                    </div>
+                </div>
+                <button class="btn-action" style="background:#25d366; box-shadow:0 5px 15px rgba(37,211,102,0.3);"><i class="fab fa-whatsapp"></i> LIÊN HỆ ZALO ADMIN</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setTab(idx) {
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-item')[idx].classList.add('active');
+        document.getElementById('c' + idx).classList.add('active');
+    }
+
+    function selAim(el, type) {
+        document.querySelectorAll('.aim-node').forEach(n => n.classList.remove('selected'));
+        el.classList.add('selected');
+        toast("AIM LOCKED: " + type);
+    }
+
+    function tg(el, name) {
+        el.classList.toggle('active');
+        if(el.classList.contains('active')) {
+            toast(name + " ENABLED ✅");
+        } else {
+            toast(name + " DISABLED ❌");
+        }
+    }
+
+    function toast(m) {
+        const t = document.getElementById('toast');
+        t.innerText = m; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+</script>
+</body>
+</html>
